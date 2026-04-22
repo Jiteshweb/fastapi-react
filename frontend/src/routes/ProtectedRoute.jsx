@@ -1,0 +1,19 @@
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../AuthContext";
+
+function ProtectedRoute({ children, adminOnly = false }) {
+    const { access, user, loading } = useAuth();
+    if (loading) return null;
+
+    if (!access) return <Navigate to="/login" />;
+
+    const isAdmin = Number(user?.is_superadmin) === 1;
+
+    if (adminOnly && !isAdmin) {
+        return <Navigate to="/" />;
+    }
+
+    return children;
+}
+
+export default ProtectedRoute;
